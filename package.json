@@ -3,10 +3,10 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "build": "tsc",
-    "dev": "npx ts-node-dev --transpile-only src/server.ts",
-    "start:prod": "node ./dist/server.js",
-    "start": "nodemon ./dist/server.js",
+    "build": "node init && tsc",
+    "dev": "node init && npx ts-node-dev --transpile-only src/server.ts",
+    "start:prod": "node init && node ./dist/server.js",
+    "start": "node init && nodemon ./dist/server.js",
     "lint": "eslint src/**/*.ts",
     "lint:fix": "eslint src/**/*.ts --fix",
     "format": "prettier . --write"
@@ -24,7 +24,8 @@
     "graphql": "^16.11.0",
     "graphql-tag": "^2.12.6",
     "lodash": "^4.17.21",
-    "mongoose": "^8.19.2"
+    "mongoose": "^8.19.2",
+    "node-fetch": "^3.3.2"
   },
   "devDependencies": {
     "@eslint/js": "^9.38.0",
